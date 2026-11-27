@@ -53,7 +53,7 @@ function App(){
  const reset=()=>{setUsers(initialUsers);setMenus(initialMenus);toast('Demo data has been reset.')};
  const stats=[['Registered Students',users.filter(u=>u.role==='STUDENT').length,'7 total accounts',Users],['Hostel Managers',users.filter(u=>u.role==='MANAGER').length,'authorized staff',ShieldCheck],['Total Reviews','11','anonymous entries',Star],['Overall Rating','3.6','out of 5.0',ChartNoAxesCombined],['Active Menus',menus.length,'scheduled meals',Utensils]];
  const toggleStatus=u=>setUsers(users.map(x=>x.id===u.id?{...x,status:x.status==='ACTIVE'?'SUSPENDED':'ACTIVE'}:x));
- const shell=<div className="app-shell">
+ const shell=<div className="app-shell" data-theme={theme}>
  <aside className={'sidebar '+(mobileNav?'open':'')}><div className="side-brand"><Logo/><div><b>Mess Meter</b><span>Creator Console</span></div><button className="icon-btn close-nav" onClick={()=>setMobileNav(false)}><X/></button></div>
  <div className="nav-label">WORKSPACE</div>{nav.map(([label,Icon])=><button key={label} onClick={()=>{setPage(label);setMobileNav(false)}} className={'nav-item '+(page===label?'active':'')}><Icon size={18}/>{label}{page===label&&<span className="nav-dot"/>}</button>)}
  <div className="sidebar-bottom"><div className="profile"><div className="avatar">NS</div><div><b>Nupur Saha</b><span>CRT001 · Demo Mode</span></div></div><button className="logout" onClick={()=>{setLogged(false);toast('Signed out.')}}><LogOut size={16}/> Logout</button></div></aside>
