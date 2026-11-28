@@ -16,7 +16,7 @@ app.use(express.json({limit:'1mb'}));
 app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('X-Frame-Options','DENY');next()});
 
 const seedUsers=[
- ['STU001','Ananya Verma','STUDENT'],['MGR001','Rajesh Iyer','MANAGER'],['CRT001','Nupur Saha','CREATOR'],
+ ['STU001','Ananya Verma','STUDENT'],['MGR001','Rajesh Iyer','MANAGER'],['CRT001','Alex Morgan','CREATOR'],
  ['STU002','Aarav Sharma','STUDENT'],['STU003','Meera Nair','STUDENT'],['STU004','Rohan Kulkarni','STUDENT'],['MGR002','Priya Menon','MANAGER']
 ].map(([id,name,role])=>({id,name,role,status:'ACTIVE',passwordHash:hash('demo1234')}));
 const seedMenus=[
@@ -48,6 +48,8 @@ fs.mkdirSync(DATA_DIR,{recursive:true});
 if(!fs.existsSync(DB_FILE))fs.writeFileSync(DB_FILE,JSON.stringify(initial(),null,2));
 function read(){try{return JSON.parse(fs.readFileSync(DB_FILE,'utf8'))}catch{const d=initial();write(d);return d}}
 function write(d){const tmp=DB_FILE+'.tmp';fs.writeFileSync(tmp,JSON.stringify(d,null,2),{mode:0o600});fs.renameSync(tmp,DB_FILE)}
+// Migrate the seeded creator display name in existing demo data without changing credentials.
+const startupData=read();const creatorAccount=startupData.users.find(u=>u.id==='CRT001');if(creatorAccount&&creatorAccount.name==='Nupur Saha'){creatorAccount.name='Alex Morgan';write(startupData)}
 function tokenFor(user){const payload=Buffer.from(JSON.stringify({sub:user.id,role:user.role,exp:Date.now()+8*60*60*1000})).toString('base64url');const sig=crypto.createHmac('sha256',signingSecret).update(payload).digest('base64url');return payload+'.'+sig}
 function auth(req,res,next){const raw=req.headers.authorization||'';const [kind,token]=raw.split(' ');if(kind!=='Bearer'||!token)return res.status(401).json({error:'Sign in required'});const [payload,sig]=token.split('.');const expected=crypto.createHmac('sha256',signingSecret).update(payload||'').digest();let got;try{got=Buffer.from(sig||'','base64url')}catch{return res.status(401).json({error:'Invalid session'})}if(got.length!==expected.length||!crypto.timingSafeEqual(got,expected))return res.status(401).json({error:'Invalid session'});let data;try{data=JSON.parse(Buffer.from(payload,'base64url').toString())}catch{return res.status(401).json({error:'Invalid session'})}if(data.exp<Date.now())return res.status(401).json({error:'Session expired'});const user=read().users.find(u=>u.id===data.sub&&u.status==='ACTIVE');if(!user)return res.status(401).json({error:'Account unavailable'});req.user={id:user.id,role:user.role,name:user.name};next()}
 function creator(req,res,next){if(req.user.role!=='CREATOR')return res.status(403).json({error:'Creator role required'});next()}
