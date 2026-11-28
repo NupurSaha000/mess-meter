@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "start": "NODE_ENV=production node server.js",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "api": "node server.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
