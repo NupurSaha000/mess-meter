@@ -1,26 +1,32 @@
 # Mess Meter
 
-Responsive React/Vite creator console with an Express API, server-side role checks, scrypt password hashing, HMAC-signed sessions, and JSON-file persistence.
+Responsive React/Vite demonstration application with an Express API, role-based sessions, scrypt password hashing, and a JSON-file demo data store.
 
 ## Local development
 
-1. Install Node.js 20+.
+1. Install Node.js 20 or newer.
 2. Run `npm install`.
-3. In terminal 1 run `npm run api`.
-4. In terminal 2 run `npm run dev` and open the Vite URL.
+3. Run `npm run api` in one terminal.
+4. Run `npm run dev` in another terminal and open the Vite URL.
 
-Demo creator credentials (for demonstration only):
+## Demonstration accounts
 
-- ID: `CRT001`
-- Name: `Alex Morgan`
-- Password: `demo1234`
+All seeded accounts use the demonstration password `demo1234`. Do not reuse these credentials outside a demo.
 
-The other sample accounts are seeded for the wider hostel workflow, but this build currently exposes the Creator Console only.
+| Role | ID | Name |
+|---|---|---|
+| Student | `STU001` | Ananya Verma |
+| Manager | `MGR001` | Rajesh Iyer |
+| Creator | `CRT001` | Alex Morgan |
 
-## Production deployment (Render)
+## Render deployment
 
-The included `render.yaml` builds the Vite frontend and starts Express, which serves both the API and `dist/`. The free Render web service does not include a persistent disk, so JSON demo data can be lost when the service restarts or redeploys. Render generates `SESSION_SECRET`; keep it private and do not commit secrets.
+The included `render.yaml` configures a free Node web service. It builds the Vite frontend and starts Express, which serves the API and `dist/`. Set `SESSION_SECRET` to a long random secret in the Render environment. The service health endpoint is `/api/health`.
 
-## Important limitations
+**Demo-only storage warning:** This app stores data in a local JSON file. Render's free web service has an ephemeral filesystem, so user changes and submitted reviews can be lost after a restart or redeploy. Use this deployment only for a temporary demonstration with fictional data.
 
-This is a single-instance demonstration backend using a JSON file, not a production-grade multi-instance database. Before a real hostel launch, migrate to PostgreSQL, add backups, login rate limiting, audit logs, email-based password recovery, and operational monitoring. Review records are seeded anonymous examples; there is not yet a student review-submission portal. Student and manager portals are not included in this Creator Console build. Do not enter real student data or deploy for real use without a security review.
+## Scope and limitations
+
+This is a demonstration product, not a production hostel platform. It includes a Creator Console, student feedback flow, manager view, sample data, and role-checked API routes. Review entries do not include student names or account IDs. However, duplicate-submission tracking is in-memory and resets on server restart; the JSON file is not suitable for concurrent or multi-instance production use.
+
+Before real deployment, migrate to PostgreSQL, implement durable duplicate-submission/rate-limit controls, add account recovery and audit logging, configure backups/monitoring, and complete security and end-to-end testing. Do not enter real student personal information or real passwords.
