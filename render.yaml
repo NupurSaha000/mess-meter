@@ -2,6 +2,7 @@ services:
   - type: web
     name: mess-meter
     runtime: node
+    plan: free
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -10,9 +11,3 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: mess-meter-data
-      mountPath: /var/data
-      sizeGB: 1
