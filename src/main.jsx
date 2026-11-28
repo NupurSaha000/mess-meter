@@ -37,7 +37,8 @@ const nav=[['Dashboard',LayoutDashboard],['User Management',Users],['Meal Manage
 function Logo({small=false}){return <div className={'brandmark '+(small?'small':'')}><svg viewBox="0 0 64 64" role="img" aria-label="Mess Meter MM logo"><circle cx="32" cy="32" r="30" fill="#D9D4F5"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#B8AFE7" strokeWidth="1"/><path d="M22 18h4l6 9 6-9h4v28h-4V25l-6 9-6-9v21h-4z" fill="#9187C6"/><path d="M28 24h3l5 7 5-7h3v22h-3V30l-5 7-5-7v16h-3z" fill="#A39AD5" opacity=".92"/><circle cx="25" cy="10" r="1.5" fill="#9187C6"/><circle cx="32" cy="7.5" r="1.7" fill="#9187C6"/><circle cx="39" cy="10" r="1.5" fill="#9187C6"/></svg></div>}
 function App(){
  const [theme,setTheme]=useState(()=>localStorage.getItem('mm-theme')||'dark');
- const [token,setToken]=useState(()=>localStorage.getItem('mm-token')||'');
+ const [token,setToken]=useState('');
+  useEffect(()=>{localStorage.removeItem('mm-token')},[]);
  const [currentPw,setCurrentPw]=useState('');
  const [complaints,setComplaints]=useState([]),[complaintCategory,setComplaintCategory]=useState('Food Quality'),[complaintTitle,setComplaintTitle]=useState(''),[complaintDescription,setComplaintDescription]=useState('');
  const [userRole,setUserRole]=useState('CREATOR'),[portalMenus,setPortalMenus]=useState([]),[portalReviews,setPortalReviews]=useState([]),[reviewMeal,setReviewMeal]=useState('Breakfast'),[reviewDate,setReviewDate]=useState(new Date().toISOString().slice(0,10)),[reviewRating,setReviewRating]=useState('5'),[reviewText,setReviewText]=useState('');
