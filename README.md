@@ -1,5 +1,9 @@
 # Mess Meter
 
+## Project Overview
+
+Mess Meter is a web-based management platform that streamlines mess operations through dedicated interfaces for students, managers, and creators, enabling efficient coordination and organized management.
+
 Responsive React/Vite demonstration application with an Express API, role-based sessions, scrypt password hashing, and a JSON-file demo data store.
 
 ## Local development
