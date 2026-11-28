@@ -9,17 +9,17 @@ Responsive React/Vite creator console with an Express API, server-side role chec
 3. In terminal 1 run `npm run api`.
 4. In terminal 2 run `npm run dev` and open the Vite URL.
 
-Demo creator credentials:
+Demo creator credentials (for demonstration only):
 
 - ID: `CRT001`
-- Name: `Nupur Saha`
+- Name: `Alex Morgan`
 - Password: `demo1234`
 
 The other sample accounts are seeded for the wider hostel workflow, but this build currently exposes the Creator Console only.
 
 ## Production deployment (Render)
 
-The included `render.yaml` builds the Vite frontend and starts Express, which serves both the API and `dist/`. A persistent disk is mounted at `/var/data` for the JSON data file. Render generates `SESSION_SECRET`; keep it private and do not commit secrets.
+The included `render.yaml` builds the Vite frontend and starts Express, which serves both the API and `dist/`. The free Render web service does not include a persistent disk, so JSON demo data can be lost when the service restarts or redeploys. Render generates `SESSION_SECRET`; keep it private and do not commit secrets.
 
 ## Important limitations
 
