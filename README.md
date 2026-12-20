@@ -6,7 +6,9 @@ Mess Meter is a web-based mess feedback and management platform. It gives studen
 
 <p align="center">
   <a href="https://mess-meter.onrender.com"><strong>🌐 Open Mess Meter</strong></a>
-  &nbsp;·&nbsp;
+</p>
+
+<p align="center">
   <a href="https://github.com/NupurSaha000/mess-meter"><strong>💻 Source Code</strong></a>
 </p>
 
