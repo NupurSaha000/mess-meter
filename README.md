@@ -2,7 +2,7 @@
 
 **Your Voice. Your Food. Your Mess.**
 
-Mess Meter is a web-based mess feedback and management platform. It gives students a place to rate meals and raise concerns, while hostel managers and platform creators get role-specific tools to review feedback and manage daily mess operations.
+Mess Meter is a web-based mess feedback and management platform designed to make everyday food feedback easier to share and manage. Students can review meals and raise concerns, while managers and creators can monitor feedback and manage mess operations through dedicated portals.
 
 <p align="center">
   <a href="https://mess-meter.onrender.com"><strong>🌐 Open Mess Meter</strong></a>
@@ -12,216 +12,133 @@ Mess Meter is a web-based mess feedback and management platform. It gives studen
   <a href="https://github.com/NupurSaha000/mess-meter"><strong>💻 Source Code</strong></a>
 </p>
 
-> **Project status:** Demonstration project with sample accounts and sample data. The current implementation uses a local JSON file for storage; it is not yet configured as a production-ready service.
-
 ## ✨ Features
 
-### 🎓 Student portal
-- View the available breakfast, lunch, and dinner menus.
-- Submit a meal rating from 1 to 5, with optional written feedback and tags.
-- Raise a complaint under categories such as food quality, hygiene, cleanliness, or staff behaviour.
-- View the mess information through a student-focused interface.
+### 🎓 Student Portal
+- View breakfast, lunch, and dinner menus.
+- Rate meals and share feedback with optional comments and tags.
+- Submit complaints about food quality, hygiene, cleanliness, and more.
 
-### 🧑‍🍳 Manager portal
-- Review submitted meal feedback.
-- View feedback trends and meal information.
-- View student complaints and mark them as resolved.
+### 🧑‍🍳 Manager Portal
+- Review student feedback and meal ratings.
+- View complaints and mark them as resolved.
+- Monitor feedback and meal information.
 
-### 🛡️ Creator portal
-- View dashboard summaries for accounts, menus, reviews, and ratings.
-- Create student and manager accounts.
-- Change account roles and active/suspended status.
-- Reset account passwords.
-- Add or update meal menus.
-- Configure platform settings and feedback options.
-- Restore the demonstration data.
+### 🛡️ Creator Portal
+- View dashboard summaries for users, menus, reviews, and ratings.
+- Manage student and manager accounts.
+- Add or update menus and platform settings.
 
-### 🎨 Interface
-- Responsive layout for desktop and mobile screens.
-- Dark and light themes.
-- Role-specific navigation and dashboards.
-- Icons from Lucide.
+### 🎨 User Experience
+- Responsive design for desktop and mobile.
+- Light and dark themes.
+- Role-based dashboards and navigation.
 
 ## 🧰 Tech Stack
 
-| Area | Technology |
-| --- | --- |
-| Frontend | React |
-| Build tool and development server | Vite |
-| Backend | Node.js, Express |
-| Styling | CSS |
-| Icons | lucide-react |
-| Authentication | Signed bearer tokens using Node.js crypto |
-| Password storage | Node.js scrypt password hashing |
-| Current data storage | Local JSON file |
-| Hosting configuration | Render |
-| Build checks | GitHub Actions |
+- **Frontend:** React, Vite, CSS
+- **Backend:** Node.js, Express
+- **Icons:** lucide-react
+- **Authentication:** Signed bearer tokens
+- **Password hashing:** Node.js scrypt
+- **Data storage:** Local JSON file
+- **Deployment:** Render
+- **CI:** GitHub Actions
 
 ## 🗂️ Project Structure
 
 ```text
 mess-meter/
-├── .github/
-│   └── workflows/
-│       └── build.yml       # Build and server syntax checks
+├── .github/workflows/   # Build workflow
 ├── src/
-│   ├── main.jsx            # React application and role-based portals
-│   └── styles.css          # Application styles and responsive layouts
-├── .env.example            # Example environment configuration
-├── .gitignore
-├── index.html              # Vite application entry point
-├── package.json            # Dependencies and npm scripts
-├── render.yaml             # Render deployment configuration
-├── server.js               # Express API, authentication and data handling
-└── vite.config.js          # Vite configuration and API proxy
+│   ├── main.jsx         # React app and portals
+│   └── styles.css       # App styling
+├── .env.example         # Example environment variables
+├── index.html           # Vite entry point
+├── package.json         # Dependencies and scripts
+├── render.yaml          # Render deployment settings
+├── server.js            # Express backend
+└── vite.config.js       # Vite configuration
 ```
 
 ## 🚀 Run Locally
 
-### Prerequisites
-- Node.js 20 or later
-- npm
+**Prerequisites:** Node.js 20+ and npm.
 
-### 1. Clone the repository
+1. Clone the repository and enter the project folder:
 
-```bash
-git clone https://github.com/NupurSaha000/mess-meter.git
-cd mess-meter
-```
+   ```bash
+   git clone https://github.com/NupurSaha000/mess-meter.git
+   cd mess-meter
+   ```
 
-### 2. Install dependencies
+2. Install dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-### 3. Configure environment variables
+3. Create your environment file:
 
-Copy the example file:
+   ```bash
+   cp .env.example .env
+   ```
 
-```bash
-cp .env.example .env
-```
+   Set a unique `SESSION_SECRET` in `.env`. Keep this file private and never commit real secrets.
 
-Set a unique `SESSION_SECRET` (at least 32 characters) in `.env`. Keep real secrets out of Git and never commit your `.env` file.
+4. Start the backend:
 
-The application also supports these variables:
+   ```bash
+   npm run api
+   ```
 
-| Variable | Purpose | Default |
-| --- | --- | --- |
-| `SESSION_SECRET` | Signs authentication tokens; required in production | Generated temporarily in development |
-| `NODE_ENV` | Selects development or production behavior | — |
-| `PORT` | Express server port | `3000` |
-| `DATA_DIR` | Directory used for the JSON data file | `./data` |
+5. In a second terminal, start the frontend:
 
-### 4. Start the backend
+   ```bash
+   npm run dev
+   ```
 
-In a terminal:
+   Open the local URL shown by Vite (usually `http://localhost:5173`).
 
-```bash
-npm run api
-```
-
-The Express API starts on port `3000` by default.
-
-### 5. Start the frontend
-
-Open a second terminal in the project directory:
-
-```bash
-npm run dev
-```
-
-Open the local URL printed by Vite (usually `http://localhost:5173`). Vite proxies `/api` requests to the Express server.
-
-### Production build
-
-To create and serve a production build locally:
+To create and run a production build locally:
 
 ```bash
 npm run build
 npm start
 ```
 
-The production server serves the built frontend from `dist` and exposes the API from the same Express application.
-
-## 🔐 Demo Access
-
-The app includes pre-seeded demonstration accounts. On the sign-in screen, use the **Demo Accounts** shortcuts to fill in an account.
-
-| Role | Demo ID | Demo password |
-| --- | --- | --- |
-| Student | `STU001` | `demo1234` |
-| Manager | `MGR001` | `demo1234` |
-| Creator | `CRT001` | `demo1234` |
-
-These credentials are public demonstration credentials, not private accounts. **Do not use them for real personal information or real mess operations.** Change or replace demo credentials before any real deployment.
-
-## 🔌 API Overview
-
-The Express server exposes endpoints grouped around these workflows:
-
-| Area | Example endpoints | Purpose |
-| --- | --- | --- |
-| Health | `GET /api/health` | Service health check |
-| Authentication | `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/password` | Sign-in, session identity and password changes |
-| Student portal | `GET /api/portal/menus`, `POST /api/portal/reviews`, `POST /api/portal/complaints` | Menus, meal feedback and complaints |
-| Manager portal | `GET /api/portal/reviews`, `GET /api/portal/complaints`, `PATCH /api/portal/complaints/:id/resolve` | Review and resolve feedback |
-| Creator tools | `/api/users`, `/api/menus`, `/api/reviews`, `/api/settings` | Manage accounts, menus and settings |
-
-Protected endpoints require a valid bearer token and enforce role checks on the server.
-
 ## ☁️ Deployment
 
-The repository includes a `render.yaml` Blueprint for a Render Node.js web service. It defines:
-
-- Build command: `npm install && npm run build`
-- Start command: `npm start`
-- Health check: `/api/health`
-- Production environment and generated `SESSION_SECRET`
-
-The configured public URL is:
+The project includes a `render.yaml` configuration for deployment on Render. The live application is available at:
 
 **https://mess-meter.onrender.com**
 
-### Important data-storage note
+> **Note:** The current backend stores data in a local JSON file. Render's free service uses an ephemeral filesystem, so stored changes may not survive restarts or redeployments. This version is best treated as a demonstration. A production deployment should use persistent database storage and appropriate backups.
 
-The current backend writes application data to `DATA_DIR/mess-meter.json`. The included Render configuration uses the Free plan and does not configure a persistent database. Render Free web services have an ephemeral filesystem, so changes to local files can be lost when the service restarts, spins down, or is redeployed. Treat the hosted version as a demo, not as durable storage. For a real deployment, move application data to a managed database (for example, PostgreSQL), review account/security requirements, and configure backups.
+## 🔒 Security & Project Status
 
-References: [Render Free service limitations](https://render.com/docs/free) · [Render data storage guidance](https://render.com/docs/faq)
+- Passwords are hashed rather than stored as plain text.
+- Authentication and role permissions are handled by the backend.
+- The application currently uses demonstration data and has not undergone an independent security audit.
+- Avoid entering sensitive personal information or relying on this demo for official complaint handling.
 
-## 🧪 Automated Build Check
+## 🧪 Build Checks
 
-GitHub Actions runs the workflow in `.github/workflows/build.yml` on pushes and pull requests to `main`. It:
-1. Checks out the repository.
-2. Sets up Node.js 20.
-3. Installs dependencies.
-4. Runs `npm run build`.
-5. Runs `node --check server.js`.
-
-## 🔒 Privacy & Security Notes
-
-- Review records created by the feedback endpoint do not include the submitting student's ID or name.
-- Authentication and role authorization are handled by the Express backend.
-- Passwords are hashed with Node.js `scrypt`; they are not stored as plain text.
-- The app currently uses demonstration data and a local JSON datastore. The in-memory duplicate-submission limiter is reset when the server process restarts.
-- The privacy and security behavior has not been independently audited. Do not enter sensitive personal information or rely on this demo for official complaint handling.
+GitHub Actions runs checks on pushes and pull requests to the `main` branch. The workflow installs dependencies, builds the frontend, and checks the backend JavaScript syntax.
 
 ## 🛣️ Future Improvements
 
-- Replace JSON-file storage with a managed database and migrations.
-- Persist rate limits and duplicate-submission checks across server restarts.
-- Add automated API and end-to-end tests.
-- Improve production account provisioning, session revocation, and operational monitoring.
-- Add documented backup and recovery procedures.
+- Move from JSON-file storage to a persistent database.
+- Add automated tests for key user flows.
+- Improve production monitoring, backups, and account management.
 
 ## 🤝 Contributing
 
-Suggestions and improvements are welcome. You can open an issue to report a bug or propose an enhancement, or submit a pull request with a clear description of the change.
+Ideas and improvements are welcome! Open an issue to report a bug or suggest a feature, or submit a pull request with a clear description of your changes.
 
 ## 📄 License
 
-No license file is currently included in this repository. Unless a license is added, the project should be treated as having no explicit open-source reuse permission.
+No license file is currently included in this repository, so no explicit open-source reuse permission is granted.
 
 ---
 
