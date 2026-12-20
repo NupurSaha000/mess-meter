@@ -12,29 +12,29 @@ Mess Meter is a web-based mess feedback and management platform designed to make
   <a href="https://github.com/NupurSaha000/mess-meter"><strong>💻 Source Code</strong></a>
 </p>
 
-## ✨ Features
+## Features
 
-### 🎓 Student Portal
+### Student Portal
 - View breakfast, lunch, and dinner menus.
 - Rate meals and share feedback with optional comments and tags.
 - Submit complaints about food quality, hygiene, cleanliness, and more.
 
-### 🧑‍🍳 Manager Portal
+### Manager Portal
 - Review student feedback and meal ratings.
 - View complaints and mark them as resolved.
 - Monitor feedback and meal information.
 
-### 🛡️ Creator Portal
+### Creator Portal
 - View dashboard summaries for users, menus, reviews, and ratings.
 - Manage student and manager accounts.
 - Add or update menus and platform settings.
 
-### 🎨 User Experience
+### User Experience
 - Responsive design for desktop and mobile.
 - Light and dark themes.
 - Role-based dashboards and navigation.
 
-## 🧰 Tech Stack
+## Tech Stack
 
 - **Frontend:** React, Vite, CSS
 - **Backend:** Node.js, Express
@@ -45,7 +45,7 @@ Mess Meter is a web-based mess feedback and management platform designed to make
 - **Deployment:** Render
 - **CI:** GitHub Actions
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 mess-meter/
@@ -61,7 +61,7 @@ mess-meter/
 └── vite.config.js       # Vite configuration
 ```
 
-## 🚀 Run Locally
+## Run Locally
 
 **Prerequisites:** Node.js 20+ and npm.
 
